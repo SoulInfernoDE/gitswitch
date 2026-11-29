@@ -620,6 +620,10 @@ class LeakTest(unittest.TestCase):
         self.assertEqual(self.kinds("see /home/dana/projects"), ["home-path"])
         self.assertEqual(self.kinds("built on danas-laptop"), ["machine-name"])
         self.assertEqual(self.kinds("http://192.168.1.20:3000 and nas.local"), ["private-address", "internal-host"])
+        self.assertEqual(self.kinds("see `settings.local.json`."), [])
+        for text in ("settings.local", "http://settings.local.json", "my-settings.local.json", "settings.local.json:8080",
+                     "settings.local.json and settings.local"):
+            self.assertIn("internal-host", self.kinds(text), text)
 
     def test_leaves_public_things_alone(self):
         for text in (
