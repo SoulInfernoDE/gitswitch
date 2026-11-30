@@ -63,14 +63,14 @@ Forgejo, Gitea and GitLab accounts additionally need libsecret and a running key
 [releases page](../../releases) and install it:
 
 ```bash
-sudo apt install ./gitswitch_0.7.5_all.deb
+sudo apt install ./gitswitch_0.7.6_all.deb
 ```
 
 **Other distributions** – install PyGObject, GTK 4 and libadwaita from your
 package manager, then:
 
 ```bash
-pipx install --system-site-packages gitswitch-0.7.5-py3-none-any.whl
+pipx install --system-site-packages gitswitch-0.7.6-py3-none-any.whl
 ```
 
 **From source** – `python3 -m gitswitch` inside a checkout.
@@ -185,7 +185,7 @@ that in content that is about to be published:
 
 | Severity | What is found |
 | --- | --- |
-| `secret` | The live tokens of the signed-in accounts, other access tokens, private keys, references to your Forgejo servers outside Forgejo |
+| `secret` | The live tokens of the signed-in accounts, other access tokens (GitHub, GitLab, Docker Hub), private keys, references to your Forgejo servers outside Forgejo |
 | `private` | Addresses of your self-hosted servers, your real git e-mail address, paths in your home directory |
 | `review` | Other e-mail addresses, the computer name, private network addresses, internal host names |
 

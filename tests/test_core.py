@@ -593,6 +593,14 @@ class LeakTest(unittest.TestCase):
     def kinds(self, text):
         return [finding.kind for finding in leaks.scan_text(text, "t", self.context)]
 
+    def test_docker_tokens_are_secrets(self):
+        for kind in ("pat", "oat"):
+            token = f"dckr_{kind}_" + "Abc123_-" * 4
+            found = leaks.scan_text(f"token: {token}", "t", self.context)
+            self.assertEqual([(f.kind, f.severity) for f in found], [("token", leaks.SECRET)])
+            self.assertNotIn(token, found[0].excerpt)
+        self.assertEqual(self.kinds("the prefix dckr_pat_ alone"), [])
+
     def test_repository_with_text_that_is_not_utf8(self):
         with tempfile.TemporaryDirectory() as folder:
             git = ["git", "-C", folder, "-c", "user.name=t", "-c", "user.email=t@example.com"]

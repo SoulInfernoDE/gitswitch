@@ -64,14 +64,14 @@ Schlüsselbund (GNOME Keyring, KWallet o. Ä.).
 [Release-Seite](../../releases) herunterladen und installieren:
 
 ```bash
-sudo apt install ./gitswitch_0.7.5_all.deb
+sudo apt install ./gitswitch_0.7.6_all.deb
 ```
 
 **Andere Distributionen** – PyGObject, GTK 4 und libadwaita über den
 Paketmanager installieren, dann:
 
 ```bash
-pipx install --system-site-packages gitswitch-0.7.5-py3-none-any.whl
+pipx install --system-site-packages gitswitch-0.7.6-py3-none-any.whl
 ```
 
 **Aus dem Quellcode** – `python3 -m gitswitch` in einem Checkout.
@@ -195,7 +195,7 @@ Inhalten suchen, die veröffentlicht werden sollen:
 
 | Stufe | Was gefunden wird |
 | --- | --- |
-| `secret` | Die aktiven Tokens der angemeldeten Konten, andere Zugriffstokens, private Schlüssel, Hinweise auf deine Forgejo-Server außerhalb von Forgejo |
+| `secret` | Die aktiven Tokens der angemeldeten Konten, andere Zugriffstokens (GitHub, GitLab, Docker Hub), private Schlüssel, Hinweise auf deine Forgejo-Server außerhalb von Forgejo |
 | `private` | Adressen deiner selbst betriebenen Server, deine echte Git-E-Mail-Adresse, Pfade in deinem Home-Verzeichnis |
 | `review` | Andere E-Mail-Adressen, der Rechnername, private Netzwerkadressen, interne Hostnamen |
 
