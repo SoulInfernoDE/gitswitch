@@ -1,8 +1,8 @@
+<h1 align="center">Git-Switch</h1>
+
 <p align="center">
   <img src="gitswitch/icons/hicolor/scalable/apps/dev.gitswitch.GitSwitch.svg" width="128" alt="Git-Switch logo">
 </p>
-
-<h1 align="center">Git-Switch</h1>
 
 <p align="center">
   Switch between GitHub CLI accounts with one click.<br>
