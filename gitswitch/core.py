@@ -58,6 +58,8 @@ class Profile:
     expires: datetime | str | None = None
     # One of the keys of token_type_label(); empty if unknown.
     token_type: str = ""
+    # Why the server does not accept the token, if it told; never contains the token.
+    detail: str = ""
 
 
 def token_type(token: str, kind: str = "github") -> str:

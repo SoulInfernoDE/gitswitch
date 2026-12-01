@@ -63,14 +63,14 @@ Forgejo, Gitea and GitLab accounts additionally need libsecret and a running key
 [releases page](../../releases) and install it:
 
 ```bash
-sudo apt install ./gitswitch_0.7.6_all.deb
+sudo apt install ./gitswitch_0.7.7_all.deb
 ```
 
 **Other distributions** – install PyGObject, GTK 4 and libadwaita from your
 package manager, then:
 
 ```bash
-pipx install --system-site-packages gitswitch-0.7.6-py3-none-any.whl
+pipx install --system-site-packages gitswitch-0.7.7-py3-none-any.whl
 ```
 
 **From source** – `python3 -m gitswitch` inside a checkout.
@@ -122,9 +122,16 @@ token. The button next to the token field opens the page that creates one:
 | Forgejo, Gitea | `read:user`, `write:repository` |
 | GitLab | `read_user`, `write_repository`; add `api` for the GitLab tools of the MCP server |
 
+A token of Forgejo that is limited to specific repositories does not work, as it
+cannot have `read:user`; neither does one with package permissions only. If the
+server refuses a token, Git-Switch shows the reason it gives. A new user may have
+to sign in to the server in the browser once and set a password first.
+
 Git-Switch reads the account name from the server, so there is nothing else to
-type. If you pick GitHub Enterprise for a Forgejo, Gitea or GitLab server,
-Git-Switch recognises it and points you to the right entry.
+type. Several users of the same server can be added one after the other; the one
+added last becomes the active one. If you pick GitHub Enterprise for a Forgejo,
+Gitea or GitLab server, Git-Switch recognises it and points you to the right
+entry.
 
 Tokens are handled the way gh handles GitHub tokens:
 

@@ -67,174 +67,174 @@ msgstr ""
 msgid "{count} finding(s)."
 msgstr ""
 
-#: gitswitch/core.py:76
+#: gitswitch/core.py:78
 msgid "OAuth token (sign-in through gh)"
 msgstr ""
 
-#: gitswitch/core.py:77
+#: gitswitch/core.py:79
 msgid "Classic access token"
 msgstr ""
 
-#: gitswitch/core.py:78
+#: gitswitch/core.py:80
 msgid "Fine-grained access token"
 msgstr ""
 
-#: gitswitch/core.py:79
+#: gitswitch/core.py:81
 msgid "GitHub App token"
 msgstr ""
 
-#: gitswitch/core.py:80
+#: gitswitch/core.py:82
 msgid "Personal access token"
 msgstr ""
 
-#: gitswitch/core.py:81 gitswitch/gui.py:615
+#: gitswitch/core.py:83 gitswitch/gui.py:615
 msgid "Access token"
 msgstr ""
 
-#: gitswitch/core.py:97 gitswitch/core.py:606
+#: gitswitch/core.py:99 gitswitch/core.py:608
 #, python-brace-format
 msgid "'{command}' was not found in PATH"
 msgstr ""
 
-#: gitswitch/core.py:99
+#: gitswitch/core.py:101
 #, python-brace-format
 msgid "'{command}' timed out"
 msgstr ""
 
-#: gitswitch/core.py:102
+#: gitswitch/core.py:104
 #, python-brace-format
 msgid "'{command}' failed"
 msgstr ""
 
-#: gitswitch/core.py:304
+#: gitswitch/core.py:306
 #, python-brace-format
 msgid "Cannot read the profile of {user}; git identity left unchanged"
 msgstr ""
 
-#: gitswitch/core.py:349
+#: gitswitch/core.py:351
 msgid "none"
-msgstr ""
-
-#: gitswitch/core.py:350
-#, python-brace-format
-msgid "No logged-in account '{user}'. Known accounts: {known}"
 msgstr ""
 
 #: gitswitch/core.py:352
 #, python-brace-format
+msgid "No logged-in account '{user}'. Known accounts: {known}"
+msgstr ""
+
+#: gitswitch/core.py:354
+#, python-brace-format
 msgid "'{user}' exists on several hosts; pass a hostname"
 msgstr ""
 
-#: gitswitch/core.py:440
+#: gitswitch/core.py:442
 #, python-brace-format
 msgid ""
 "{host} is a Forgejo or Gitea server, not GitHub Enterprise. Choose \"Forgejo "
 "or Gitea\" under \"Account on\" to add it."
 msgstr ""
 
-#: gitswitch/core.py:447
+#: gitswitch/core.py:449
 #, python-brace-format
 msgid ""
 "{host} is a GitLab server, not GitHub Enterprise. Choose \"GitLab\" under "
 "\"Account on\" to add it."
 msgstr ""
 
-#: gitswitch/core.py:482 gitswitch/forge.py:282 gitswitch/forge.py:303
+#: gitswitch/core.py:484
 #, python-brace-format
 msgid "{host} rejected the token."
 msgstr ""
 
-#: gitswitch/core.py:483 gitswitch/core.py:485 gitswitch/forge.py:305
+#: gitswitch/core.py:485 gitswitch/core.py:487 gitswitch/forge.py:349
 #, python-brace-format
 msgid "{host} could not be reached to check the token."
 msgstr ""
 
-#: gitswitch/core.py:489 gitswitch/forge.py:308
+#: gitswitch/core.py:491 gitswitch/forge.py:352
 #, python-brace-format
 msgid "The token belongs to {login}, not to {user}; nothing was changed."
 msgstr ""
 
-#: gitswitch/core.py:550
+#: gitswitch/core.py:552
 msgid "Full access to repositories"
 msgstr ""
 
-#: gitswitch/core.py:551
+#: gitswitch/core.py:553
 msgid "Read organization and team membership"
 msgstr ""
 
-#: gitswitch/core.py:552
+#: gitswitch/core.py:554
 msgid "Create and edit gists"
 msgstr ""
 
-#: gitswitch/core.py:553
+#: gitswitch/core.py:555
 msgid "Update GitHub Actions workflow files"
 msgstr ""
 
-#: gitswitch/core.py:554
+#: gitswitch/core.py:556
 msgid "Delete repositories"
 msgstr ""
 
-#: gitswitch/core.py:555
+#: gitswitch/core.py:557
 msgid "Download packages"
 msgstr ""
 
-#: gitswitch/core.py:556
+#: gitswitch/core.py:558
 msgid "Upload packages"
 msgstr ""
 
-#: gitswitch/core.py:557
+#: gitswitch/core.py:559
 msgid "Delete packages"
 msgstr ""
 
-#: gitswitch/core.py:558
+#: gitswitch/core.py:560
 msgid "Manage SSH keys"
 msgstr ""
 
-#: gitswitch/core.py:559
+#: gitswitch/core.py:561
 msgid "Manage SSH signing keys"
 msgstr ""
 
-#: gitswitch/core.py:560
+#: gitswitch/core.py:562
 msgid "Manage GPG keys"
 msgstr ""
 
-#: gitswitch/core.py:561
+#: gitswitch/core.py:563
 msgid "Read and edit profile data"
 msgstr ""
 
-#: gitswitch/core.py:562
+#: gitswitch/core.py:564
 msgid "Read notifications"
 msgstr ""
 
-#: gitswitch/core.py:563
+#: gitswitch/core.py:565
 msgid "Manage projects"
 msgstr ""
 
-#: gitswitch/core.py:564
+#: gitswitch/core.py:566
 msgid "Read projects"
 msgstr ""
 
-#: gitswitch/core.py:565
+#: gitswitch/core.py:567
 msgid "Create and manage codespaces"
 msgstr ""
 
-#: gitswitch/core.py:566
+#: gitswitch/core.py:568
 msgid "Manage organizations and teams"
 msgstr ""
 
-#: gitswitch/core.py:567
+#: gitswitch/core.py:569
 msgid "Manage repository webhooks"
 msgstr ""
 
-#: gitswitch/core.py:568
+#: gitswitch/core.py:570
 msgid "Read and write security events"
 msgstr ""
 
-#: gitswitch/core.py:569
+#: gitswitch/core.py:571
 msgid "Read and write team discussions"
 msgstr ""
 
-#: gitswitch/core.py:662
+#: gitswitch/core.py:664
 #, python-brace-format
 msgid "{path} does not exist; is Claude Code installed?"
 msgstr ""
@@ -275,66 +275,97 @@ msgstr ""
 msgid "The token could not be stored in the system keyring."
 msgstr ""
 
-#: gitswitch/forge.py:200
+#: gitswitch/forge.py:153
+msgid ""
+"The server does not know this token. Check that it was copied whole and has "
+"not been revoked."
+msgstr ""
+
+#: gitswitch/forge.py:161
+#, python-brace-format
+msgid "The server's answer: {reason}"
+msgstr ""
+
+#: gitswitch/forge.py:164
+msgid "Create a token with the scopes read_user and write_repository."
+msgstr ""
+
+#: gitswitch/forge.py:167
+msgid ""
+"Create a token with the permissions read:user and write:repository. A token "
+"limited to specific repositories cannot have read:user."
+msgstr ""
+
+#: gitswitch/forge.py:171
+msgid ""
+"Sign in to the server with this user in the browser once and set a new "
+"password."
+msgstr ""
+
+#: gitswitch/forge.py:173
+msgid "The server knows the token, but does not allow it to read its own user."
+msgstr ""
+
+#: gitswitch/forge.py:244
 msgid "No GitLab account is signed in for this host."
 msgstr ""
 
-#: gitswitch/forge.py:201
+#: gitswitch/forge.py:245
 msgid "No Forgejo or Gitea account is signed in for this host."
 msgstr ""
 
-#: gitswitch/forge.py:203
+#: gitswitch/forge.py:247
 msgid "Several servers of this kind are known; pass a hostname."
 msgstr ""
 
-#: gitswitch/forge.py:210
+#: gitswitch/forge.py:254
 #, python-brace-format
 msgid "No token for {user} in the system keyring; sign in again."
 msgstr ""
 
-#: gitswitch/forge.py:218
+#: gitswitch/forge.py:262
 #, python-brace-format
 msgid "Request to {host} failed: {detail}"
 msgstr ""
 
-#: gitswitch/forge.py:225 gitswitch/mcp.py:315
+#: gitswitch/forge.py:269 gitswitch/mcp.py:315
 #, python-brace-format
 msgid "Unsupported method: {method}"
 msgstr ""
 
-#: gitswitch/forge.py:230
+#: gitswitch/forge.py:274
 msgid "The path must start with a single / and stay below the API root."
 msgstr ""
 
-#: gitswitch/forge.py:232
+#: gitswitch/forge.py:276
 msgid "Endpoints that create or list credentials are not available here."
 msgstr ""
 
-#: gitswitch/forge.py:243
+#: gitswitch/forge.py:287
 #, python-brace-format
 msgid "The URL must belong to {host} and use HTTPS."
 msgstr ""
 
-#: gitswitch/forge.py:256
+#: gitswitch/forge.py:300
 msgid "The repository must be given as owner/name."
 msgstr ""
 
-#: gitswitch/forge.py:258
+#: gitswitch/forge.py:302
 #, python-brace-format
 msgid "{path} is not a file."
 msgstr ""
 
-#: gitswitch/forge.py:279
+#: gitswitch/forge.py:323
 #, python-brace-format
 msgid "{host} is already set up as a different kind of server."
 msgstr ""
 
-#: gitswitch/forge.py:285
+#: gitswitch/forge.py:329
 #, python-brace-format
 msgid "{host} did not answer like a GitLab server over HTTPS."
 msgstr ""
 
-#: gitswitch/forge.py:286
+#: gitswitch/forge.py:330
 #, python-brace-format
 msgid "{host} did not answer like a Forgejo or Gitea server over HTTPS."
 msgstr ""
@@ -755,85 +786,85 @@ msgstr ""
 msgid "MCP server removed from Claude Code"
 msgstr ""
 
-#: gitswitch/leaks.py:175
+#: gitswitch/leaks.py:177
 #, python-brace-format
 msgid "The token currently stored for {account}."
 msgstr ""
 
-#: gitswitch/leaks.py:179
+#: gitswitch/leaks.py:181
 msgid "Looks like an access token."
 msgstr ""
 
-#: gitswitch/leaks.py:181
+#: gitswitch/leaks.py:183
 msgid "A private key."
 msgstr ""
 
-#: gitswitch/leaks.py:187
+#: gitswitch/leaks.py:189
 #, python-brace-format
 msgid ""
 "A reference to your Forgejo server {host}. It may only appear in content for "
 "your Forgejo servers, never on GitHub, GitLab or elsewhere."
 msgstr ""
 
-#: gitswitch/leaks.py:192
+#: gitswitch/leaks.py:194
 #, python-brace-format
 msgid "Address of your self-hosted server {host}."
 msgstr ""
 
-#: gitswitch/leaks.py:196
+#: gitswitch/leaks.py:198
 msgid "Your real git e-mail address."
 msgstr ""
 
-#: gitswitch/leaks.py:198
+#: gitswitch/leaks.py:200
 msgid "An e-mail address; check that it is meant to be public."
 msgstr ""
 
-#: gitswitch/leaks.py:200
+#: gitswitch/leaks.py:202
 msgid "A path inside your home directory; it reveals your user name."
 msgstr ""
 
-#: gitswitch/leaks.py:202
+#: gitswitch/leaks.py:204
 msgid "The name of this computer."
 msgstr ""
 
-#: gitswitch/leaks.py:209
+#: gitswitch/leaks.py:211
 msgid "An address from a private network."
 msgstr ""
 
-#: gitswitch/leaks.py:211
+#: gitswitch/leaks.py:213
 msgid "A host name from an internal network."
-msgstr ""
-
-#: gitswitch/leaks.py:215
-#, python-brace-format
-msgid "An attribution line naming {term}."
 msgstr ""
 
 #: gitswitch/leaks.py:217
 #, python-brace-format
+msgid "An attribution line naming {term}."
+msgstr ""
+
+#: gitswitch/leaks.py:219
+#, python-brace-format
 msgid "A mention of {term}."
 msgstr ""
 
-#: gitswitch/leaks.py:233
+#: gitswitch/leaks.py:235
 #, python-brace-format
 msgid "This belongs only in {repository}."
 msgstr ""
 
-#: gitswitch/leaks.py:234
+#: gitswitch/leaks.py:236
 msgid "This is not meant to be published."
 msgstr ""
 
-#: gitswitch/leaks.py:241
+#: gitswitch/leaks.py:243
 #, python-brace-format
 msgid "A file on your restricted list ({term})."
 msgstr ""
 
-#: gitswitch/leaks.py:259
+#: gitswitch/leaks.py:261
 #, python-brace-format
 msgid "{path} does not exist."
 msgstr ""
 
-#: gitswitch/leaks.py:309
+#: gitswitch/leaks.py:311
 #, python-brace-format
 msgid "{path} is not a git repository."
 msgstr ""

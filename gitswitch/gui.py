@@ -360,7 +360,7 @@ class Window(Adw.ApplicationWindow):
             else:
                 text = _("Token invalid – sign in again")
                 row.expiry_icon.set_visible(False)
-            row.set_subtitle(text)
+            row.set_subtitle("\n".join(line for line in (text, profile.detail) if line))
             if not account.active:
                 row.button.set_label(_("Sign in again"))
             return

@@ -64,14 +64,14 @@ Schlüsselbund (GNOME Keyring, KWallet o. Ä.).
 [Release-Seite](../../releases) herunterladen und installieren:
 
 ```bash
-sudo apt install ./gitswitch_0.7.6_all.deb
+sudo apt install ./gitswitch_0.7.7_all.deb
 ```
 
 **Andere Distributionen** – PyGObject, GTK 4 und libadwaita über den
 Paketmanager installieren, dann:
 
 ```bash
-pipx install --system-site-packages gitswitch-0.7.6-py3-none-any.whl
+pipx install --system-site-packages gitswitch-0.7.7-py3-none-any.whl
 ```
 
 **Aus dem Quellcode** – `python3 -m gitswitch` in einem Checkout.
@@ -128,6 +128,13 @@ Erstellen:
 | --- | --- |
 | Forgejo, Gitea | `read:user`, `write:repository` |
 | GitLab | `read_user`, `write_repository`; für die GitLab-Tools des MCP-Servers zusätzlich `api` |
+
+Ein auf bestimmte Repositories beschränktes Forgejo-Token funktioniert nicht, weil
+es `read:user` nicht haben kann, ebenso wenig eines nur mit Paket-Rechten. Lehnt
+der Server ein Token ab, zeigt Git-Switch den Grund, den er nennt. Ein neuer
+Benutzer muss sich eventuell zuerst einmal im Browser beim Server anmelden und
+ein Passwort setzen. Mehrere Benutzer desselben Servers lassen sich nacheinander
+hinzufügen; der zuletzt hinzugefügte wird aktiv.
 
 Den Kontonamen liest Git-Switch vom Server, mehr ist nicht einzutippen. Wählst
 du für einen Forgejo-, Gitea- oder GitLab-Server versehentlich GitHub

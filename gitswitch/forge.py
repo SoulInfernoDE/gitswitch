@@ -136,13 +136,57 @@ def token_page(host: str, kind: str = FORGEJO) -> str:
     return f"https://{host}/user/settings/applications"
 
 
+def _error_text(error: urllib.error.HTTPError, token: str) -> str:
+    """Body of an error answer without the token: Forgejo repeats a token it does not know in its message."""
+    try:
+        text = error.read(1 << 16).decode("utf-8", "replace")
+    except (OSError, ValueError, AttributeError):
+        return ""
+    # Before anything is cut off, so that no part of the token is left.
+    return text.replace(token, "…").strip() if token else text.strip()
+
+
+def _refusal(error: urllib.error.HTTPError, token: str, kind: str) -> str:
+    """Why the server refuses a token (401 or 403), and what helps."""
+    if error.code == 401:
+        # The server's own text is of no use here and may carry parts of the token.
+        return _("The server does not know this token. Check that it was copied whole and has not been revoked.")
+    text = _error_text(error, token)
+    try:
+        answer = json.loads(text)
+        reason = answer.get("message") or answer.get("error_description") or answer.get("error") or ""
+    except (AttributeError, ValueError):
+        reason = ""
+    reason = " ".join(reason.split())[:200] if isinstance(reason, str) else ""
+    lines = [_("The server's answer: {reason}").format(reason=reason)] if reason else []
+    if "scope" in reason.lower():
+        if kind == GITLAB:
+            lines.append(_("Create a token with the scopes read_user and write_repository."))
+        else:
+            lines.append(_(
+                "Create a token with the permissions read:user and write:repository. A token limited to specific "
+                "repositories cannot have read:user."
+            ))
+    elif "change your password" in reason.lower():
+        lines.append(_("Sign in to the server with this user in the browser once and set a new password."))
+    elif not reason:
+        lines.append(_("The server knows the token, but does not allow it to read its own user."))
+    return "\n".join(lines)
+
+
+def _rejected(host: str, profile: core.Profile) -> core.GhError:
+    return core.GhError(f"{_('{host} rejected the token.').format(host=host)}\n{profile.detail}".strip())
+
+
 def _profile(host: str, user: str, token: str, kind: str = FORGEJO) -> core.Profile:
     if not token:
         return core.Profile(valid=False, login=user)
     try:
         data, _headers = core.api_get(f"https://{host}{_API_ROOT[kind]}/user", f"{_AUTH_SCHEME[kind]} {token}")
     except urllib.error.HTTPError as error:
-        return core.Profile(valid=False if error.code in (401, 403) else None, login=user)
+        if error.code in (401, 403):
+            return core.Profile(valid=False, login=user, detail=_refusal(error, token, kind))
+        return core.Profile(valid=None, login=user)
     except (OSError, ValueError):
         return core.Profile(valid=None, login=user)
     if not isinstance(data, dict) or not data.get(_LOGIN_FIELD[kind]):
@@ -212,7 +256,7 @@ def _api_call(account: core.Account, method: str, path: str, data: bytes | None,
         url = f"https://{account.host}{_API_ROOT[account.kind]}{path}"
         return core.api_request(url, f"{_AUTH_SCHEME[account.kind]} {token}", method, data, content_type, timeout)[0]
     except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", "replace")[:500].strip()
+        detail = _error_text(error, token)[:500].strip()
         raise core.GhError(f"HTTP {error.code} {error.reason}: {detail}".rstrip(": ")) from None
     except (OSError, ValueError) as error:
         raise core.GhError(_("Request to {host} failed: {detail}").format(host=account.host, detail=error)) from None
@@ -279,7 +323,7 @@ def add_account(host: str, token: str, kind: str = FORGEJO) -> core.Account:
         raise core.GhError(_("{host} is already set up as a different kind of server.").format(host=host))
     profile = _profile(host, "", token, kind)
     if profile.valid is False:
-        raise core.GhError(_("{host} rejected the token.").format(host=host))
+        raise _rejected(host, profile)
     if not profile.valid:
         if kind == GITLAB:
             raise core.GhError(_("{host} did not answer like a GitLab server over HTTPS.").format(host=host))
@@ -300,7 +344,7 @@ def replace_token(account: core.Account, token: str) -> core.Profile:
     """Put a new token in place of the stored one; it must belong to the same account."""
     profile = _profile(account.host, account.user, token.strip(), account.kind)
     if profile.valid is False:
-        raise core.GhError(_("{host} rejected the token.").format(host=account.host))
+        raise _rejected(account.host, profile)
     if not profile.valid:
         raise core.GhError(_("{host} could not be reached to check the token.").format(host=account.host))
     if profile.login.lower() != account.user.lower():

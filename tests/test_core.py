@@ -1,4 +1,5 @@
 import gettext
+import io
 import json
 import os
 import subprocess
@@ -248,6 +249,92 @@ class ForgeTest(unittest.TestCase):
     def test_noreply_address(self):
         profile = core.Profile(valid=True, login="dana", user_id=7)
         self.assertEqual(core.noreply_email("git.example.com:3000", profile, forge.KIND), "dana@noreply.git.example.com")
+
+
+class RejectionTest(unittest.TestCase):
+    """Why a server refuses a token, without the token ever showing up in the explanation."""
+
+    TOKEN = "0123456789abcdef" * 2 + "01234567"
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        english = gettext.NullTranslations()
+        self.store = mock.Mock()
+        patches = [
+            mock.patch.dict(os.environ, {"GH_CONFIG_DIR": self.dir.name, "XDG_CONFIG_HOME": self.dir.name}),
+            mock.patch.object(forge, "_", english.gettext),
+            mock.patch.object(forge, "store_token", self.store),
+            mock.patch.object(leaks, "gather", return_value=leaks.Context()),
+            mock.patch.object(forge, "lookup_token", lambda _host, _user: self.TOKEN),
+            mock.patch.object(core, "_run"),
+        ]
+        for patcher in patches:
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def refuse(self, code, body):
+        body = body if isinstance(body, bytes) else json.dumps(body).encode()
+        error = urllib.error.HTTPError("https://git.example.com/api/v1/user", code, "x", {}, io.BytesIO(body))
+        return mock.patch.object(core, "api_request", side_effect=error)
+
+    def add(self, code, body, kind=forge.FORGEJO):
+        with self.refuse(code, body), self.assertRaises(core.GhError) as caught:
+            forge.add_account("git.example.com", self.TOKEN, kind)
+        self.store.assert_not_called()
+        self.assertNotIn(self.TOKEN, str(caught.exception))
+        self.assertIn("git.example.com rejected the token.", str(caught.exception))
+        return str(caught.exception)
+
+    def test_unknown_token(self):
+        # Forgejo's answer carries the token itself.
+        text = self.add(401, {"message": f"access token does not exist [sha: {self.TOKEN}]"})
+        self.assertIn("does not know this token", text)
+        self.assertNotIn("sha", text)
+
+    def test_missing_permission(self):
+        text = self.add(403, {"message": "token does not have at least one of required scope(s): [read:user]"})
+        self.assertIn("required scope(s): [read:user]", text)
+        # The server's words and the advice are lines of their own.
+        self.assertEqual([line.split(" ")[0] for line in text.splitlines()], ["git.example.com", "The", "Create"])
+        self.assertIn("read:user and write:repository", text)
+        self.assertIn("specific repositories", text)
+        text = self.add(403, {"error": "insufficient_scope", "error_description": "Insufficient scope."}, forge.GITLAB)
+        self.assertIn("read_user and write_repository", text)
+
+    def test_account_that_may_not_sign_in_yet(self):
+        text = self.add(403, {"message": "You must change your password. Change it at: https://x/user/change_password"})
+        self.assertIn("set a new password", text)
+        text = self.add(403, {"message": "This account is prohibited from signing in."})
+        self.assertIn("prohibited from signing in", text)
+
+    def test_odd_answers(self):
+        for body in (b"", b"[]", b"<html>", b"\xff\xfe", {"message": 5}, {"message": ["x"]}):
+            self.assertIn("does not allow it", self.add(403, body))
+        self.add(403, {"message": f"before {self.TOKEN} after"})
+        self.add(403, {"message": "x" * 190 + self.TOKEN})
+        for cut in range(1, 12):
+            # No part of the token may survive the cutting off of a long answer.
+            self.assertNotIn(self.TOKEN[:8], self.add(403, {"message": "x" * (200 - cut) + self.TOKEN}))
+
+    def test_replacing_a_token_says_why_too(self):
+        account = core.Account("git.example.com", "dana", True, forge.FORGEJO)
+        with self.refuse(403, {"message": "required scope(s): [read:user]"}), self.assertRaises(core.GhError) as caught:
+            forge.replace_token(account, self.TOKEN)
+        self.assertIn("read:user", str(caught.exception))
+        self.store.assert_not_called()
+
+    def test_api_errors_do_not_repeat_the_token(self):
+        account = core.Account("git.example.com", "dana", True, forge.FORGEJO)
+        # Every position, so that the shortened answer also ends in the middle of the token.
+        for padding in (0, *range(400, 500)):
+            body = {"message": "x" * padding + f" access token does not exist [sha: {self.TOKEN}]"}
+            with self.refuse(401, body), mock.patch.object(forge, "list_accounts", return_value=[account]):
+                call = {"name": "forgejo_api_get", "arguments": {"path": "/user"}}
+                result = mcp.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": call})["result"]
+            self.assertTrue(result["isError"])
+            self.assertIn("HTTP 401", result["content"][0]["text"])
+            self.assertNotIn(self.TOKEN[:8], result["content"][0]["text"])
 
 
 class GitLabTest(unittest.TestCase):

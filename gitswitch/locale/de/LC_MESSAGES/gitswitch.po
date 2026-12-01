@@ -62,65 +62,65 @@ msgstr "Keine privaten Daten gefunden."
 msgid "{count} finding(s)."
 msgstr "{count} Fund(e)."
 
-#: gitswitch/core.py:76
+#: gitswitch/core.py:78
 msgid "OAuth token (sign-in through gh)"
 msgstr "OAuth-Token (Anmeldung über gh)"
 
-#: gitswitch/core.py:77
+#: gitswitch/core.py:79
 msgid "Classic access token"
 msgstr "Klassisches Zugriffstoken"
 
-#: gitswitch/core.py:78
+#: gitswitch/core.py:80
 msgid "Fine-grained access token"
 msgstr "Fein granulares Zugriffstoken"
 
-#: gitswitch/core.py:79
+#: gitswitch/core.py:81
 msgid "GitHub App token"
 msgstr "GitHub-App-Token"
 
-#: gitswitch/core.py:80
+#: gitswitch/core.py:82
 msgid "Personal access token"
 msgstr "Persönliches Zugriffstoken"
 
-#: gitswitch/core.py:81 gitswitch/gui.py:615
+#: gitswitch/core.py:83 gitswitch/gui.py:615
 msgid "Access token"
 msgstr "Zugriffstoken"
 
-#: gitswitch/core.py:97 gitswitch/core.py:606
+#: gitswitch/core.py:99 gitswitch/core.py:608
 #, python-brace-format
 msgid "'{command}' was not found in PATH"
 msgstr "'{command}' wurde nicht im PATH gefunden"
 
-#: gitswitch/core.py:99
+#: gitswitch/core.py:101
 #, python-brace-format
 msgid "'{command}' timed out"
 msgstr "Zeitüberschreitung bei '{command}'"
 
-#: gitswitch/core.py:102
+#: gitswitch/core.py:104
 #, python-brace-format
 msgid "'{command}' failed"
 msgstr "'{command}' ist fehlgeschlagen"
 
-#: gitswitch/core.py:304
+#: gitswitch/core.py:306
 #, python-brace-format
 msgid "Cannot read the profile of {user}; git identity left unchanged"
 msgstr "Profil von {user} nicht lesbar; Git-Identität bleibt unverändert"
 
-#: gitswitch/core.py:349
+#: gitswitch/core.py:351
 msgid "none"
 msgstr "keine"
 
-#: gitswitch/core.py:350
+#: gitswitch/core.py:352
 #, python-brace-format
 msgid "No logged-in account '{user}'. Known accounts: {known}"
 msgstr "Kein angemeldetes Konto '{user}'. Bekannte Konten: {known}"
 
-#: gitswitch/core.py:352
+#: gitswitch/core.py:354
 #, python-brace-format
 msgid "'{user}' exists on several hosts; pass a hostname"
 msgstr "'{user}' existiert auf mehreren Hosts; bitte Hostnamen angeben"
 
-#: gitswitch/core.py:440
+#: gitswitch/core.py:442
 #, python-brace-format
 msgid ""
 "{host} is a Forgejo or Gitea server, not GitHub Enterprise. Choose \"Forgejo "
@@ -130,7 +130,7 @@ msgstr ""
 "unter „Konto bei“ den Eintrag „Forgejo oder Gitea“, um das Konto "
 "hinzuzufügen."
 
-#: gitswitch/core.py:447
+#: gitswitch/core.py:449
 #, python-brace-format
 msgid ""
 "{host} is a GitLab server, not GitHub Enterprise. Choose \"GitLab\" under "
@@ -139,103 +139,103 @@ msgstr ""
 "{host} ist ein GitLab-Server, kein GitHub Enterprise. Wähle unter „Konto "
 "bei“ den Eintrag „GitLab“, um das Konto hinzuzufügen."
 
-#: gitswitch/core.py:482 gitswitch/forge.py:282 gitswitch/forge.py:303
+#: gitswitch/core.py:484
 #, python-brace-format
 msgid "{host} rejected the token."
 msgstr "{host} hat das Token abgelehnt."
 
-#: gitswitch/core.py:483 gitswitch/core.py:485 gitswitch/forge.py:305
+#: gitswitch/core.py:485 gitswitch/core.py:487 gitswitch/forge.py:349
 #, python-brace-format
 msgid "{host} could not be reached to check the token."
 msgstr "{host} war nicht erreichbar, um das Token zu prüfen."
 
-#: gitswitch/core.py:489 gitswitch/forge.py:308
+#: gitswitch/core.py:491 gitswitch/forge.py:352
 #, python-brace-format
 msgid "The token belongs to {login}, not to {user}; nothing was changed."
 msgstr ""
 "Das Token gehört zu {login}, nicht zu {user}; es wurde nichts geändert."
 
-#: gitswitch/core.py:550
+#: gitswitch/core.py:552
 msgid "Full access to repositories"
 msgstr "Vollzugriff auf Repositories"
 
-#: gitswitch/core.py:551
+#: gitswitch/core.py:553
 msgid "Read organization and team membership"
 msgstr "Organisations- und Team-Mitgliedschaften lesen"
 
-#: gitswitch/core.py:552
+#: gitswitch/core.py:554
 msgid "Create and edit gists"
 msgstr "Gists erstellen und bearbeiten"
 
-#: gitswitch/core.py:553
+#: gitswitch/core.py:555
 msgid "Update GitHub Actions workflow files"
 msgstr "Workflow-Dateien von GitHub Actions ändern"
 
-#: gitswitch/core.py:554
+#: gitswitch/core.py:556
 msgid "Delete repositories"
 msgstr "Repositories löschen"
 
-#: gitswitch/core.py:555
+#: gitswitch/core.py:557
 msgid "Download packages"
 msgstr "Pakete herunterladen"
 
-#: gitswitch/core.py:556
+#: gitswitch/core.py:558
 msgid "Upload packages"
 msgstr "Pakete hochladen"
 
-#: gitswitch/core.py:557
+#: gitswitch/core.py:559
 msgid "Delete packages"
 msgstr "Pakete löschen"
 
-#: gitswitch/core.py:558
+#: gitswitch/core.py:560
 msgid "Manage SSH keys"
 msgstr "SSH-Schlüssel verwalten"
 
-#: gitswitch/core.py:559
+#: gitswitch/core.py:561
 msgid "Manage SSH signing keys"
 msgstr "SSH-Signaturschlüssel verwalten"
 
-#: gitswitch/core.py:560
+#: gitswitch/core.py:562
 msgid "Manage GPG keys"
 msgstr "GPG-Schlüssel verwalten"
 
-#: gitswitch/core.py:561
+#: gitswitch/core.py:563
 msgid "Read and edit profile data"
 msgstr "Profildaten lesen und bearbeiten"
 
-#: gitswitch/core.py:562
+#: gitswitch/core.py:564
 msgid "Read notifications"
 msgstr "Benachrichtigungen lesen"
 
-#: gitswitch/core.py:563
+#: gitswitch/core.py:565
 msgid "Manage projects"
 msgstr "Projekte verwalten"
 
-#: gitswitch/core.py:564
+#: gitswitch/core.py:566
 msgid "Read projects"
 msgstr "Projekte lesen"
 
-#: gitswitch/core.py:565
+#: gitswitch/core.py:567
 msgid "Create and manage codespaces"
 msgstr "Codespaces erstellen und verwalten"
 
-#: gitswitch/core.py:566
+#: gitswitch/core.py:568
 msgid "Manage organizations and teams"
 msgstr "Organisationen und Teams verwalten"
 
-#: gitswitch/core.py:567
+#: gitswitch/core.py:569
 msgid "Manage repository webhooks"
 msgstr "Repository-Webhooks verwalten"
 
-#: gitswitch/core.py:568
+#: gitswitch/core.py:570
 msgid "Read and write security events"
 msgstr "Sicherheitsereignisse lesen und schreiben"
 
-#: gitswitch/core.py:569
+#: gitswitch/core.py:571
 msgid "Read and write team discussions"
 msgstr "Team-Diskussionen lesen und schreiben"
 
-#: gitswitch/core.py:662
+#: gitswitch/core.py:664
 #, python-brace-format
 msgid "{path} does not exist; is Claude Code installed?"
 msgstr "{path} existiert nicht; ist Claude Code installiert?"
@@ -278,70 +278,109 @@ msgstr "Der System-Schlüsselbund hat die Anfrage abgelehnt: {detail}"
 msgid "The token could not be stored in the system keyring."
 msgstr "Das Token konnte nicht im System-Schlüsselbund gespeichert werden."
 
-#: gitswitch/forge.py:200
+#: gitswitch/forge.py:153
+msgid ""
+"The server does not know this token. Check that it was copied whole and has "
+"not been revoked."
+msgstr ""
+"Der Server kennt dieses Token nicht. Bitte prüfen, ob es vollständig kopiert "
+"und nicht widerrufen wurde."
+
+#: gitswitch/forge.py:161
+#, python-brace-format
+msgid "The server's answer: {reason}"
+msgstr "Antwort des Servers: {reason}"
+
+#: gitswitch/forge.py:164
+msgid "Create a token with the scopes read_user and write_repository."
+msgstr "Bitte ein Token mit den Scopes read_user und write_repository anlegen."
+
+#: gitswitch/forge.py:167
+msgid ""
+"Create a token with the permissions read:user and write:repository. A token "
+"limited to specific repositories cannot have read:user."
+msgstr ""
+"Bitte ein Token mit den Rechten read:user und write:repository anlegen. Ein "
+"auf bestimmte Repositories beschränktes Token kann read:user nicht haben."
+
+#: gitswitch/forge.py:171
+msgid ""
+"Sign in to the server with this user in the browser once and set a new "
+"password."
+msgstr ""
+"Bitte mit diesem Benutzer einmal im Browser beim Server anmelden und ein "
+"neues Passwort setzen."
+
+#: gitswitch/forge.py:173
+msgid "The server knows the token, but does not allow it to read its own user."
+msgstr ""
+"Der Server kennt das Token, erlaubt ihm aber nicht, den eigenen Benutzer zu "
+"lesen."
+
+#: gitswitch/forge.py:244
 msgid "No GitLab account is signed in for this host."
 msgstr "Für diesen Host ist kein GitLab-Konto angemeldet."
 
-#: gitswitch/forge.py:201
+#: gitswitch/forge.py:245
 msgid "No Forgejo or Gitea account is signed in for this host."
 msgstr "Für diesen Host ist kein Forgejo- oder Gitea-Konto angemeldet."
 
-#: gitswitch/forge.py:203
+#: gitswitch/forge.py:247
 msgid "Several servers of this kind are known; pass a hostname."
 msgstr "Mehrere Server dieser Art sind bekannt; bitte Hostnamen angeben."
 
-#: gitswitch/forge.py:210
+#: gitswitch/forge.py:254
 #, python-brace-format
 msgid "No token for {user} in the system keyring; sign in again."
 msgstr "Kein Token für {user} im System-Schlüsselbund; bitte neu anmelden."
 
-#: gitswitch/forge.py:218
+#: gitswitch/forge.py:262
 #, python-brace-format
 msgid "Request to {host} failed: {detail}"
 msgstr "Anfrage an {host} fehlgeschlagen: {detail}"
 
-#: gitswitch/forge.py:225 gitswitch/mcp.py:315
+#: gitswitch/forge.py:269 gitswitch/mcp.py:315
 #, python-brace-format
 msgid "Unsupported method: {method}"
 msgstr "Nicht unterstützte Methode: {method}"
 
-#: gitswitch/forge.py:230
+#: gitswitch/forge.py:274
 msgid "The path must start with a single / and stay below the API root."
 msgstr ""
 "Der Pfad muss mit genau einem / beginnen und unterhalb des API-Stamms "
 "bleiben."
 
-#: gitswitch/forge.py:232
+#: gitswitch/forge.py:276
 msgid "Endpoints that create or list credentials are not available here."
 msgstr ""
 "Endpunkte, die Zugangsdaten erzeugen oder auflisten, stehen hier nicht zur "
 "Verfügung."
 
-#: gitswitch/forge.py:243
+#: gitswitch/forge.py:287
 #, python-brace-format
 msgid "The URL must belong to {host} and use HTTPS."
 msgstr "Die URL muss zu {host} gehören und HTTPS verwenden."
 
-#: gitswitch/forge.py:256
+#: gitswitch/forge.py:300
 msgid "The repository must be given as owner/name."
 msgstr "Das Repository muss als besitzer/name angegeben werden."
 
-#: gitswitch/forge.py:258
+#: gitswitch/forge.py:302
 #, python-brace-format
 msgid "{path} is not a file."
 msgstr "{path} ist keine Datei."
 
-#: gitswitch/forge.py:279
+#: gitswitch/forge.py:323
 #, python-brace-format
 msgid "{host} is already set up as a different kind of server."
 msgstr "{host} ist bereits als andere Server-Art eingerichtet."
 
-#: gitswitch/forge.py:285
+#: gitswitch/forge.py:329
 #, python-brace-format
 msgid "{host} did not answer like a GitLab server over HTTPS."
 msgstr "{host} hat über HTTPS nicht wie ein GitLab-Server geantwortet."
 
-#: gitswitch/forge.py:286
+#: gitswitch/forge.py:330
 #, python-brace-format
 msgid "{host} did not answer like a Forgejo or Gitea server over HTTPS."
 msgstr ""
@@ -790,83 +829,87 @@ msgstr "MCP-Server in Claude Code registriert"
 msgid "MCP server removed from Claude Code"
 msgstr "MCP-Server aus Claude Code entfernt"
 
-#: gitswitch/leaks.py:175
+#: gitswitch/leaks.py:177
 #, python-brace-format
 msgid "The token currently stored for {account}."
 msgstr "Das aktuell für {account} gespeicherte Token."
 
-#: gitswitch/leaks.py:179
+#: gitswitch/leaks.py:181
 msgid "Looks like an access token."
 msgstr "Sieht aus wie ein Zugriffstoken."
 
-#: gitswitch/leaks.py:181
+#: gitswitch/leaks.py:183
 msgid "A private key."
 msgstr "Ein privater Schlüssel."
 
-#: gitswitch/leaks.py:187
+#: gitswitch/leaks.py:189
 #, python-brace-format
-msgid "A reference to your Forgejo server {host}. It may only appear in content for your Forgejo servers, never on GitHub, GitLab or elsewhere."
-msgstr "Ein Hinweis auf deinen Forgejo-Server {host}. Er darf nur in Inhalten für deine Forgejo-Server stehen, nie auf GitHub, GitLab oder anderswo."
+msgid ""
+"A reference to your Forgejo server {host}. It may only appear in content for "
+"your Forgejo servers, never on GitHub, GitLab or elsewhere."
+msgstr ""
+"Ein Hinweis auf deinen Forgejo-Server {host}. Er darf nur in Inhalten für "
+"deine Forgejo-Server stehen, nie auf GitHub, GitLab oder anderswo."
 
-#: gitswitch/leaks.py:192
+#: gitswitch/leaks.py:194
 #, python-brace-format
 msgid "Address of your self-hosted server {host}."
 msgstr "Adresse deines selbst betriebenen Servers {host}."
 
-#: gitswitch/leaks.py:196
+#: gitswitch/leaks.py:198
 msgid "Your real git e-mail address."
 msgstr "Deine echte Git-E-Mail-Adresse."
 
-#: gitswitch/leaks.py:198
+#: gitswitch/leaks.py:200
 msgid "An e-mail address; check that it is meant to be public."
 msgstr "Eine E-Mail-Adresse; bitte prüfen, ob sie öffentlich sein soll."
 
-#: gitswitch/leaks.py:200
+#: gitswitch/leaks.py:202
 msgid "A path inside your home directory; it reveals your user name."
 msgstr "Ein Pfad in deinem Home-Verzeichnis; er verrät deinen Benutzernamen."
 
-#: gitswitch/leaks.py:202
+#: gitswitch/leaks.py:204
 msgid "The name of this computer."
 msgstr "Der Name dieses Rechners."
 
-#: gitswitch/leaks.py:209
+#: gitswitch/leaks.py:211
 msgid "An address from a private network."
 msgstr "Eine Adresse aus einem privaten Netz."
 
-#: gitswitch/leaks.py:211
+#: gitswitch/leaks.py:213
 msgid "A host name from an internal network."
 msgstr "Ein Hostname aus einem internen Netz."
 
-#: gitswitch/leaks.py:215
+#: gitswitch/leaks.py:217
 #, python-brace-format
 msgid "An attribution line naming {term}."
 msgstr "Eine Mitautor-Zeile, die {term} nennt."
 
-#: gitswitch/leaks.py:217
+#: gitswitch/leaks.py:219
 #, python-brace-format
 msgid "A mention of {term}."
 msgstr "Eine Erwähnung von {term}."
 
-#: gitswitch/leaks.py:233
+#: gitswitch/leaks.py:235
 #, python-brace-format
 msgid "This belongs only in {repository}."
 msgstr "Das gehört nur nach {repository}."
 
-#: gitswitch/leaks.py:234
+#: gitswitch/leaks.py:236
 msgid "This is not meant to be published."
 msgstr "Das soll nicht veröffentlicht werden."
 
-#: gitswitch/leaks.py:241
+#: gitswitch/leaks.py:243
 #, python-brace-format
 msgid "A file on your restricted list ({term})."
 msgstr "Eine Datei von deiner Sperrliste ({term})."
 
-#: gitswitch/leaks.py:259
+#: gitswitch/leaks.py:261
 #, python-brace-format
 msgid "{path} does not exist."
 msgstr "{path} existiert nicht."
 
-#: gitswitch/leaks.py:309
+#: gitswitch/leaks.py:311
 #, python-brace-format
 msgid "{path} is not a git repository."
 msgstr "{path} ist kein Git-Repository."
@@ -1011,8 +1054,31 @@ msgstr ""
 "dem Scope api."
 
 #: gitswitch/mcp.py:155
-msgid "Check content for private data before it is published: live tokens of the signed-in accounts, other access tokens and private keys, addresses of the user's self-hosted servers, the real git e-mail address, paths in the home directory, the computer name and internal network addresses. Call it before committing, pushing, creating a release, opening an issue or pull request, or putting text into a README. Pass 'repository' to check what the next push would publish, 'paths' for files or folders, or 'text' for a draft. Findings of severity 'secret' must be removed; discuss 'private' and 'review' findings with the user instead of publishing them. References to the user's Forgejo servers are allowed only in content for those servers: pass 'destination' (host or URL) when checking text or files for a Forgejo server."
-msgstr "Prüft Inhalte vor der Veröffentlichung auf private Daten: aktive Tokens der angemeldeten Konten, andere Zugriffstokens und private Schlüssel, Adressen der selbst betriebenen Server des Nutzers, die echte Git-E-Mail-Adresse, Pfade im Home-Verzeichnis, den Rechnernamen und interne Netzwerkadressen. Vor jedem Commit, Push, Release, Issue oder Pull Request und vor Text für ein README aufrufen. 'repository' prüft, was der nächste Push veröffentlichen würde, 'paths' Dateien oder Ordner, 'text' einen Entwurf. Funde der Stufe 'secret' müssen entfernt werden; Funde der Stufen 'private' und 'review' mit dem Nutzer besprechen, statt sie zu veröffentlichen. Hinweise auf die Forgejo-Server des Nutzers sind nur in Inhalten für diese Server erlaubt: Beim Prüfen von Text oder Dateien für einen Forgejo-Server 'destination' (Host oder URL) angeben."
+msgid ""
+"Check content for private data before it is published: live tokens of the "
+"signed-in accounts, other access tokens and private keys, addresses of the "
+"user's self-hosted servers, the real git e-mail address, paths in the home "
+"directory, the computer name and internal network addresses. Call it before "
+"committing, pushing, creating a release, opening an issue or pull request, "
+"or putting text into a README. Pass 'repository' to check what the next push "
+"would publish, 'paths' for files or folders, or 'text' for a draft. Findings "
+"of severity 'secret' must be removed; discuss 'private' and 'review' "
+"findings with the user instead of publishing them. References to the user's "
+"Forgejo servers are allowed only in content for those servers: pass "
+"'destination' (host or URL) when checking text or files for a Forgejo server."
+msgstr ""
+"Prüft Inhalte vor der Veröffentlichung auf private Daten: aktive Tokens der "
+"angemeldeten Konten, andere Zugriffstokens und private Schlüssel, Adressen "
+"der selbst betriebenen Server des Nutzers, die echte Git-E-Mail-Adresse, "
+"Pfade im Home-Verzeichnis, den Rechnernamen und interne Netzwerkadressen. "
+"Vor jedem Commit, Push, Release, Issue oder Pull Request und vor Text für "
+"ein README aufrufen. 'repository' prüft, was der nächste Push "
+"veröffentlichen würde, 'paths' Dateien oder Ordner, 'text' einen Entwurf. "
+"Funde der Stufe 'secret' müssen entfernt werden; Funde der Stufen 'private' "
+"und 'review' mit dem Nutzer besprechen, statt sie zu veröffentlichen. "
+"Hinweise auf die Forgejo-Server des Nutzers sind nur in Inhalten für diese "
+"Server erlaubt: Beim Prüfen von Text oder Dateien für einen Forgejo-Server "
+"'destination' (Host oder URL) angeben."
 
 #: gitswitch/mcp.py:168
 msgid "Text to check, for example a draft README or message"
@@ -1030,8 +1096,12 @@ msgstr ""
 "noch fehlen"
 
 #: gitswitch/mcp.py:176
-msgid "Where 'text' or 'paths' will be published (host or URL); a repository uses its push target"
-msgstr "Wo 'text' oder 'paths' veröffentlicht werden (Host oder URL); ein Repository nutzt sein Push-Ziel"
+msgid ""
+"Where 'text' or 'paths' will be published (host or URL); a repository uses "
+"its push target"
+msgstr ""
+"Wo 'text' oder 'paths' veröffentlicht werden (Host oder URL); ein Repository "
+"nutzt sein Push-Ziel"
 
 #: gitswitch/mcp.py:192
 msgid ""
@@ -1045,8 +1115,14 @@ msgstr ""
 
 #: gitswitch/mcp.py:198
 #, python-brace-format
-msgid "Never refer to the Forgejo servers {servers} (host names, addresses, links, clone URLs) outside Forgejo: not on GitHub, GitLab or any other site, and not in content that will be published there."
-msgstr "Die Forgejo-Server {servers} (Hostnamen, Adressen, Links, Clone-URLs) nie außerhalb von Forgejo erwähnen: nicht auf GitHub, GitLab oder anderen Seiten und nicht in Inhalten, die dort veröffentlicht werden."
+msgid ""
+"Never refer to the Forgejo servers {servers} (host names, addresses, links, "
+"clone URLs) outside Forgejo: not on GitHub, GitLab or any other site, and "
+"not in content that will be published there."
+msgstr ""
+"Die Forgejo-Server {servers} (Hostnamen, Adressen, Links, Clone-URLs) nie "
+"außerhalb von Forgejo erwähnen: nicht auf GitHub, GitLab oder anderen Seiten "
+"und nicht in Inhalten, die dort veröffentlicht werden."
 
 #: gitswitch/mcp.py:205
 #, python-brace-format
